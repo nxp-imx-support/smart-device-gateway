@@ -14,6 +14,28 @@ A server that transforms your devices into intelligent assistants.</br>
 Imagine a world where every device in your enviroment becomes intelligent—without needing powerful AI hardware.
 Your coffee maker, thermostat, smart mirror, or even your vintage radio can now engage in natural conversations with you. The secret? They don't need to be smart themselves. They just need a microphone, a speaker, and a connection to your **Smart Device Gateway**.
 
+## Key Features
+
+- Centralized intelligence: Only one server with AI needed, reducing hardware costs
+- Hardware acceleration: Uses Qwen 2.5-7B model accelerated by Ara240 for inference
+- Context-rich responses: Each device taps into its own RAG database (recipes, manuals, notes, domain knowledge)
+- Privacy-first design: Voice never leaves premises, everything runs locally
+- Universal compatibility: Any device with microphone, speaker, and HTTP can join
+- Easy-to-use design: Natural voice conversations with personalized device knowledge
+- Compatible with host PC client: Connect PC (macOS, Linux, Windows) as client using Push_to_talk application
+- RAG database integration: Seamlessly integrate custom knowledge bases per device
+- Multi-device support: Connect and manage multiple IoT devices simultaneously
+- Voice processing pipeline: Integrated STT and TTS for natural voice interactions
+
+## Target Applications
+
+- Smart home applications
+- Voice-enabled IoT devices
+- Information retrieval systems
+- Smart appliance control
+- Device management and monitoring
+- Easy-to-access device manuals and documentation
+
 ## Table of Contents
 1. [Software](#step1)
 2. [Hardware](#step2)
@@ -225,6 +247,7 @@ Questions regarding the content/correctness of this example can be entered as Is
 | Version | Description / Update                           | Date                        |
 |:-------:|------------------------------------------------|----------------------------:|
 | 1.0     | Initial release on Application Code Hub        | September 30<sup>th</sup> 2026 |
+| 1.1     | See [CHANGELOG.md](./CHANGELOG.md) for details | November 23<sup>th</sup> 2026  |
 
 ## License
 This repository is licensed under the [LA_OPT_Online Code Hosting NXP_Software_License](./LICENSE).

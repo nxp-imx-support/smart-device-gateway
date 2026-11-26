@@ -1,3 +1,9 @@
+smart-device-gateway (1.0.7) stable; urgency=medium
+
+  * Update to version 1.0.7
+
+ -- Carlos Casillas Mora <carlos.mora@nxp.com>  Tue, 03 Nov 2026 16:11:00 -0700
+
 smart-device-gateway (1.0.3) stable; urgency=medium
 
   * Update to version 1.0.3

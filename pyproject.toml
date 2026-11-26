@@ -1,6 +1,6 @@
 [project]
 name = "smart-device-gateway"
-version = "1.0.3"
+version = "1.0.7"
 description = "A server that transforms your devices into intelligent assistants"
 readme = "README.md"
 authors = [
@@ -8,6 +8,7 @@ authors = [
     { name = "Juan Jorge Mendoza", email = "juanjorge.mendoza@nxp.com" },
     { name = "Ana Isabel Guillen", email = "anaisabel.guillen_1@nxp.com" },
     { name = "Meghna Ghole", email = "meghna.ghole_1@nxp.com" },
+    { name = "Carlos Casillas", email = "carlos.mora@nxp.com" },
 ]
 requires-python = ">=3.14.4,<3.15"
 dependencies = [

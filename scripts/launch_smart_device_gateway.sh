@@ -21,7 +21,13 @@ xterm \
     echo 'Remember to set date/time for proper models download.';
     echo ''; date; echo '';
     sleep 5
-    /usr/share/smart-device-gateway/install.sh
+    /usr/share/smart-device-gateway/install.sh || {
+        echo ''
+        echo 'ERROR: Initial configuration failed! Please check the installation logs.';
+        echo 'Exiting in a moment...';
+        sleep 10
+        exit 1;
+    }
     echo 'Configuration completed, now, launching the server...';
     sleep 5
     reset

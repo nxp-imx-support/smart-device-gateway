@@ -36,8 +36,8 @@ override_dh_auto_install:
 
 	# Install scripts
 	mkdir -p debian/smart-device-gateway/usr/bin/
-	cp ../demo_tools/install.sh debian/smart-device-gateway/usr/bin/
-	chmod +x debian/smart-device-gateway/usr/bin/install.sh
+	cp ../demo_tools/install_espeak-ng.sh debian/smart-device-gateway/usr/bin/
+	chmod +x debian/smart-device-gateway/usr/bin/install_espeak-ng.sh
 
 	cp ../demo_tools/run_client debian/smart-device-gateway/usr/bin/
 	chmod +x debian/smart-device-gateway/usr/bin/run_client

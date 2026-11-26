@@ -204,7 +204,7 @@ validate_directory_exists() {
 
 # Package information
 PACKAGE_NAME="Smart Device Gateway"
-PACKAGE_VERSION="1.0.3"
+PACKAGE_VERSION="1.0.7"
 FETCH_MODELS_SCRIPT="/usr/libexec/ara2/scripts/fetch_models.py --repo-id nxp/Qwen2.5-7B-Instruct-Ara240"
 
 # Define models to check (add more as needed)
@@ -220,7 +220,7 @@ python3 -m pip install uv
 
 if [ ! -d "/usr/share/smart-device-gateway/venv" ]; then
 	info "Creating new virtual environment..."
-	uv venv /usr/share/smart-device-gateway/venv --seed
+	uv venv /usr/share/smart-device-gateway/venv -p 3.14 --seed
 	success "Virtual environment created"
 else
 	info "Virtual environment already exists, reusing it"
@@ -228,7 +228,7 @@ fi
 
 source /usr/share/smart-device-gateway/venv/bin/activate
 
-uv pip install --no-progress /usr/share/python-wheels/smart_device_gateway-1.0.3-py3-none-any.whl
+uv pip install --no-progress /usr/share/python-wheels/smart_device_gateway-1.0.7-py3-none-any.whl
 echo ""
 success "Virtual enviroment installed successfully"
 

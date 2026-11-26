@@ -18,7 +18,7 @@ from huggingface_hub import hf_hub_download, try_to_load_from_cache
 from ._audio_buffer import RingBuffer
 
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger("uvicorn.error")
 
 class MoonshineModel:
     """Speech-to-Text"""
@@ -193,6 +193,10 @@ class MoonshineModel:
         self._listening = False
 
     async def async_model_loop(self, transcriptions_q):
+
+        # Minimum audio length in samples (0.1 seconds at 16kHz)
+        MIN_AUDIO_SAMPLES = int(0.1 * self.sampling_rate)  # 1600 samples
+
         while True:
             if not self._listening:
                 await asyncio.sleep(0.01)
@@ -214,20 +218,28 @@ class MoonshineModel:
                         self._recording = True
 
                     if "end" in vad_time_stamps and self._recording:
-                        res = await asyncio.to_thread(self.transcribe_audio_sync, self._audio)
+                        if len(self._audio) >= MIN_AUDIO_SAMPLES:
+                            res = await asyncio.to_thread(self.transcribe_audio_sync, self._audio)
+                            await transcriptions_q.put(res)
+                        else:
+                            logger.info(f"[STT] Audio too short ({len(self._audio)} < {MIN_AUDIO_SAMPLES}), skipping transcription")
                         self._recording = False
                         self._audio = np.empty(0, dtype=np.float32)
 
-                        await transcriptions_q.put(res)
-
-            # Clean the buffer before closing the generator
+            # Drain any remaining audio from the buffer
             if not self._buffer.is_empty():
                 chunk = self._buffer.read(self._buffer.size)
                 self._audio = np.concatenate((self._audio, chunk))
-                res = await asyncio.to_thread(self.transcribe_audio_sync, self._audio)
 
+            # Transcribe remaining audio if long enough
+            if len(self._audio) >= MIN_AUDIO_SAMPLES:
+                res = await asyncio.to_thread(self.transcribe_audio_sync, self._audio)
                 await transcriptions_q.put(res)
-                await transcriptions_q.put(None) # Sentinel value to signal end
+            elif len(self._audio) > 0:
+                logger.info(f"[STT] Final audio too short ({len(self._audio)} < {MIN_AUDIO_SAMPLES}), skipping final transcription")
+
+            # Always signal end of transcription stream so downstream coroutines unblock
+            await transcriptions_q.put(None)
 
             self._recording = False
             self._audio = np.empty(0, dtype=np.float32)

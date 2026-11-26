@@ -2,7 +2,6 @@
     "log_level": "INFO",
 
     "model_config_path": "/usr/share/llm/{}/",
-    "model_tokenizer_path": "/usr/share/llm/{}/tokenizer",
     "use_tool_guided_generation": true,
 
     "semantic_cache": {
@@ -16,9 +15,9 @@
     },
 
     "llm_params": {
-        "generate_max_tokens": 512,
+        "max_completion_tokens": 512,
         "seed": 42,
-        "temperature": 0.0,
+        "temperature": 0.1,
         "top_k": 0,
         "top_p": 0.0,
         "repeat_penalty": 1.12,

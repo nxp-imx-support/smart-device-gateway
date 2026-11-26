@@ -13,6 +13,24 @@ set -e
 CONNECTOR_LOG="/tmp/connector.log"
 CONNECTOR_PID_FILE="/tmp/connector.pid"
 SERVER_LOG="/tmp/server.log"
+SERVICE_STATE_FILE="/tmp/smart-dev-gw.service.$$"
+
+# Check if systemd service was active before we started
+if systemctl is-active --quiet eiq-aaf-connector.service; then
+    SERVICE_STATE="active"
+else
+    SERVICE_STATE="inactive"
+fi
+
+# Save state with metadata for debugging
+cat > "$SERVICE_STATE_FILE" << STATE_EOF
+service_state=$SERVICE_STATE
+timestamp=$(date +%s)
+datetime=$(date '+%Y-%m-%d %H:%M:%S')
+user=$USER
+pid=$$
+args=$@
+STATE_EOF
 
 # Cleanup function
 cleanup() {
@@ -21,7 +39,18 @@ cleanup() {
         rm -f "$CONNECTOR_PID_FILE"
     fi
     pkill connector 2>/dev/null || true
+    
     echo "------------------- Connector closed -------------------"
+    
+    # Restart systemd service only if it was running before
+    if [ -f "$SERVICE_STATE_FILE" ]; then
+        SERVICE_STATE=$(grep '^service_state=' "$SERVICE_STATE_FILE" | cut -d= -f2)
+        if [ "$SERVICE_STATE" = "active" ]; then
+            echo "Restoring eiq-aaf-connector.service (was active before)..."
+            systemctl start eiq-aaf-connector.service 2>/dev/null || true
+        fi
+        rm -f "$SERVICE_STATE_FILE"
+    fi
 }
 trap cleanup EXIT INT TERM
 
